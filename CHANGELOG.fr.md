@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b286d4564974ee60e5214c6308a6d5e38f8e2fc7cae4e75605970b5f750e137e -->
+<!-- phil-dev source-sha256=72ca13ccb5f1e9f4dfa048d0e918ca5cf9395862f12e9c7fc3b51166857643c9 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,36 @@
 Tous les changements notables de `tilttek/kudos` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-26
+
+### Ajouté
+
+- `Contract\KudosNotices`, qui garde les clés des remerciements que les observateurs ont encore à apprendre, avec
+  `Notices\InMemoryKudosNotices` pour les tests et une application d'un seul processus.
+- `Kudos::deliver()` annonce de nouveau un remerciement sur lequel un observateur a échoué, sans le redonner.
+
+### Modifié
+
+- `Kudos` prend un `Contract\KudosNotices` comme troisième argument, obligatoire, après l'horloge : l'application donne
+  un magasin que ses processus partagent.
+- Un observateur peut recevoir de nouveau le même `KudosGiven` : il ne traite chaque clé qu'une fois.
+
+### Corrigé
+
+- `Kudos::give()` ne perd plus un `KudosGiven` quand un observateur échoue, ou un observateur du journal : tous les
+  observateurs sont essayés, la première exception est levée, et le même remerciement donné de nouveau sous sa clé
+  annonce de nouveau l'événement ; un remerciement retiré ou effacé entre-temps n'est annoncé à personne (audit C27).
+
+## 0.1.1-alpha - 2026-11-29
+
+### Sécurité
+
+- `Contract\GiverLock`, dernier argument du constructeur de `Kudos`, avec `Lock\InMemoryGiverLock` et
+  `Lock\SymfonyGiverLock` : les plafonds sont vérifiés et le remerciement écrit sous un verrou du donneur, afin que deux
+  requêtes du même donneur au même instant ne puissent plus franchir toutes deux le plafond quotidien ou la limite par
+  receveur. Le verrou par défaut tient dans un seul processus ; une application servie par plusieurs processus passe
+  `SymfonyGiverLock` sur un magasin qu'ils partagent, avec `symfony/lock`, suggéré.
 
 ## 0.1.0-alpha - 2026-11-26
 
