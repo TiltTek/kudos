@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=72ca13ccb5f1e9f4dfa048d0e918ca5cf9395862f12e9c7fc3b51166857643c9 -->
+<!-- phil-dev source-sha256=825ad9fe0be8e4e7fab2016af1e008b63e6456f7a21eeef1fc9d714914026486 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,12 @@
 Tous les changements notables de `tilttek/kudos` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2027-01-01
+
+### Modifié
+
+- Accepte `tilttek/activity` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.
 
 ## 0.2.0-alpha - 2026-12-26
 
